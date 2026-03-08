@@ -1,0 +1,55 @@
+services:
+  nuzaloman:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nuzaloman-web
+    ports:
+      - "8080:80"
+    mem_limit: 250m
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    container_name: nuzaloman-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: nuzaloman
+      MYSQL_USER: nuzaloman
+      MYSQL_PASSWORD: nuzaloman123
+      MYSQL_ROOT_PASSWORD: root12345
+    mem_limit: 250m
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./mysql/conf.d/low-memory.cnf:/etc/mysql/conf.d/low-memory.cnf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    container_name: nuzaloman-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_ARBITRARY: 0
+      UPLOAD_LIMIT: 32M
+    mem_limit: 250m
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  db_data:

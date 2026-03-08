@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملاك عُمان | Mulak Oman</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --gold:#C9A84C; --gold-light:#E8D5A3; --gold-dark:#8B6914;
+  --deep:#0D1B2A; --deep2:#1A2E42; --deep3:#243852;
+  --white:#FDFAF4; --red:#E53E3E; --green:#38A169;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:var(--deep);color:var(--white);overflow-x:hidden;}
+
+.lang-bar{background:var(--deep2);padding:8px 40px;display:flex;justify-content:flex-end;gap:8px;border-bottom:1px solid rgba(201,168,76,.2);}
+.lang-btn{background:none;border:1px solid rgba(201,168,76,.4);color:var(--gold-light);padding:4px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-family:'Tajawal',sans-serif;transition:all .3s;}
+.lang-btn.active,.lang-btn:hover{background:var(--gold);color:var(--deep);border-color:var(--gold);}
+
+header{background:linear-gradient(135deg,var(--deep),var(--deep2));padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:80px;border-bottom:1px solid rgba(201,168,76,.3);position:sticky;top:0;z-index:200;}
+.logo{display:flex;align-items:center;gap:14px;}
+.logo-text h1{font-family:'Amiri',serif;font-size:24px;color:var(--gold);line-height:1;}
+.logo-text span{font-size:11px;color:var(--gold-light);letter-spacing:3px;opacity:.7;}
+nav{display:flex;gap:6px;align-items:center;}
+nav a{color:var(--gold-light);text-decoration:none;padding:8px 16px;border-radius:6px;font-size:15px;transition:all .3s;cursor:pointer;}
+nav a:hover{background:rgba(201,168,76,.15);color:var(--gold);}
+.admin-btn{background:var(--gold)!important;color:var(--deep)!important;font-weight:700;}
+.my-account-btn{background:rgba(201,168,76,.12)!important;color:var(--gold)!important;border:1px solid rgba(201,168,76,.25);}
+
+/* ── HAMBURGER ── */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;z-index:210;}
+.hamburger span{display:block;width:26px;height:2px;background:var(--gold);border-radius:2px;transition:all .35s ease;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* mobile drawer */
+.mobile-nav{display:none;position:fixed;inset:0;top:0;background:rgba(0,0,0,.6);z-index:205;backdrop-filter:blur(4px);}
+.mobile-nav.open{display:block;}
+.mobile-nav-panel{position:absolute;top:0;right:0;width:280px;height:100%;background:var(--deep2);border-left:1px solid rgba(201,168,76,.2);padding:100px 24px 40px;display:flex;flex-direction:column;gap:8px;transform:translateX(100%);transition:transform .35s ease;}
+.mobile-nav.open .mobile-nav-panel{transform:translateX(0);}
+.mobile-nav-panel a{color:var(--gold-light);text-decoration:none;padding:14px 16px;border-radius:10px;font-size:17px;display:flex;align-items:center;gap:12px;transition:all .3s;cursor:pointer;border:1px solid transparent;}
+.mobile-nav-panel a:hover{background:rgba(201,168,76,.1);color:var(--gold);border-color:rgba(201,168,76,.2);}
+.mobile-nav-panel .m-admin{background:var(--gold)!important;color:var(--deep)!important;font-weight:700;margin-top:8px;}
+.mobile-nav-panel .m-account{background:rgba(201,168,76,.12);color:var(--gold)!important;border-color:rgba(201,168,76,.25)!important;}
+
+.hero{position:relative;height:85vh;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,27,42,.3) 0%,rgba(13,27,42,.7) 60%,var(--deep) 100%);}
+.hero-city{position:absolute;bottom:0;width:100%;height:55%;opacity:.1;}
+.hero-content{position:relative;padding:0 80px;max-width:800px;}
+.hero-tag{display:inline-block;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold);padding:6px 20px;border-radius:30px;font-size:13px;letter-spacing:2px;margin-bottom:24px;}
+.hero-content h2{font-family:'Amiri',serif;font-size:clamp(40px,6vw,72px);line-height:1.2;color:var(--white);margin-bottom:20px;}
+.hero-content p{font-size:18px;color:rgba(253,250,244,.7);line-height:1.8;margin-bottom:40px;max-width:560px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:var(--deep);padding:14px 36px;border-radius:8px;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:all .3s;font-family:'Tajawal',sans-serif;}
+.btn-primary:hover{background:var(--gold-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.4);}
+.btn-secondary{background:transparent;color:var(--gold);padding:14px 36px;border-radius:8px;font-size:16px;font-weight:700;border:2px solid var(--gold);cursor:pointer;transition:all .3s;font-family:'Tajawal',sans-serif;}
+.btn-secondary:hover{background:rgba(201,168,76,.1);}
+.hero-stats{position:absolute;bottom:40px;right:80px;display:flex;gap:28px;}
+.stat{text-align:center;padding:16px 24px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border:1px solid rgba(201,168,76,.2);border-radius:12px;}
+.stat-num{font-family:'Amiri',serif;font-size:28px;color:var(--gold);display:block;}
+.stat-label{font-size:12px;color:rgba(253,250,244,.6);}
+
+section{padding:80px 40px;}
+.section-header{text-align:center;margin-bottom:60px;}
+.section-header .tag{display:inline-block;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:var(--gold);padding:5px 18px;border-radius:20px;font-size:12px;letter-spacing:2px;margin-bottom:16px;}
+.section-header h2{font-family:'Amiri',serif;font-size:42px;color:var(--white);margin-bottom:12px;}
+.section-header p{color:rgba(253,250,244,.6);font-size:16px;max-width:500px;margin:0 auto;}
+.gold-line{width:60px;height:2px;background:var(--gold);margin:16px auto 0;}
+
+#auctions{background:var(--deep);}
+.auctions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:28px;max-width:1200px;margin:0 auto;}
+
+.auction-card{background:var(--deep2);border:1px solid rgba(201,168,76,.15);border-radius:16px;overflow:hidden;transition:all .4s;}
+.auction-card:hover{border-color:rgba(201,168,76,.5);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+
+/* GALLERY */
+.card-gallery{position:relative;height:220px;overflow:hidden;background:var(--deep3);}
+.gallery-slides{display:flex;height:100%;transition:transform .4s ease;}
+.gallery-slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.slide-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none;z-index:5;}
+.gallery-btn{pointer-events:all;background:rgba(0,0,0,.6);border:1px solid rgba(201,168,76,.4);color:var(--gold);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .3s;backdrop-filter:blur(4px);}
+.gallery-btn:hover{background:var(--gold);color:var(--deep);}
+.gallery-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5;}
+.gdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .3s;}
+.gdot.active{background:var(--gold);width:16px;border-radius:3px;}
+.gallery-count{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:white;font-size:12px;padding:3px 9px;border-radius:16px;z-index:5;}
+.card-badge{position:absolute;top:12px;right:12px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;z-index:5;}
+.badge-live{background:#E53E3E;color:white;animation:pulse 2s infinite;}
+.badge-upcoming{background:var(--gold);color:var(--deep);}
+.badge-ended{background:rgba(255,255,255,.15);color:rgba(253,250,244,.6);}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+
+/* COUNTDOWN on card */
+.card-cd-bar{background:rgba(0,0,0,.8);backdrop-filter:blur(6px);border-top:1px solid rgba(201,168,76,.12);}
+.cd-label-bar{text-align:center;padding:5px 0 2px;font-size:11px;letter-spacing:1px;}
+.cd-label-bar.start{color:#68D391;}
+.cd-label-bar.end{color:#FC8181;}
+.cd-label-bar.done{color:rgba(253,250,244,.35);}
+.cd-blocks{display:flex;justify-content:center;gap:0;padding:6px 0 8px;}
+.cd-b{text-align:center;padding:0 12px;position:relative;}
+.cd-b:not(:last-child)::after{content:':';position:absolute;left:-3px;top:1px;color:rgba(201,168,76,.5);font-size:16px;}
+.cd-n{font-family:'Amiri',serif;font-size:22px;color:var(--gold);line-height:1;display:block;}
+.cd-l{font-size:9px;color:rgba(253,250,244,.45);display:block;margin-top:1px;}
+
+.card-body{padding:18px 20px;}
+.card-location{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:13px;margin-bottom:8px;}
+.card-title{font-family:'Amiri',serif;font-size:20px;color:var(--white);margin-bottom:12px;}
+.card-details{display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.det{display:flex;align-items:center;gap:5px;font-size:13px;color:rgba(253,250,244,.6);}
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(201,168,76,.1);}
+.price-label{font-size:11px;color:rgba(253,250,244,.5);}
+.price-value{font-family:'Amiri',serif;font-size:22px;color:var(--gold);font-weight:700;}
+.bid-btn{background:var(--gold);color:var(--deep);border:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .3s;}
+.bid-btn:hover{background:var(--gold-dark);}
+.view-btn{background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.25);padding:10px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .3s;}
+.view-btn:hover{background:rgba(201,168,76,.2);}
+
+/* AGREEMENTS */
+#agreements{background:linear-gradient(180deg,var(--deep),#0A1520);}
+.agree-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:50px;flex-wrap:wrap;}
+.tab-btn{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);color:var(--gold-light);padding:12px 28px;border-radius:50px;cursor:pointer;font-size:15px;font-family:'Tajawal',sans-serif;transition:all .3s;}
+.tab-btn.active,.tab-btn:hover{background:var(--gold);color:var(--deep);border-color:var(--gold);font-weight:700;}
+.agree-form-container{max-width:760px;margin:0 auto;background:var(--deep2);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:50px;}
+.form-title{font-family:'Amiri',serif;font-size:28px;color:var(--gold);margin-bottom:8px;}
+.form-subtitle{color:rgba(253,250,244,.5);font-size:14px;margin-bottom:32px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-grid .full{grid-column:1/-1;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group label{font-size:14px;color:var(--gold-light);font-weight:500;}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:13px 16px;color:var(--white);font-size:15px;font-family:'Tajawal',sans-serif;transition:border-color .3s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group select option{background:var(--deep2);}
+.form-group textarea{resize:vertical;min-height:120px;}
+.submit-btn{width:100%;background:var(--gold);color:var(--deep);border:none;padding:16px;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;margin-top:10px;transition:all .3s;}
+.submit-btn:hover{background:var(--gold-dark);}
+
+footer{background:#080F17;padding:60px 40px 30px;border-top:1px solid rgba(201,168,76,.15);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;max-width:1200px;margin-left:auto;margin-right:auto;}
+.footer-brand h3{font-family:'Amiri',serif;font-size:26px;color:var(--gold);margin-bottom:12px;}
+.footer-brand p{color:rgba(253,250,244,.5);font-size:14px;line-height:1.8;}
+.footer-col h4{color:var(--gold);font-size:16px;margin-bottom:16px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;color:rgba(253,250,244,.5);font-size:14px;cursor:pointer;}
+.footer-col ul li:hover{color:var(--gold);}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(201,168,76,.1);color:rgba(253,250,244,.3);font-size:13px;max-width:1200px;margin:0 auto;}
+
+/* ══ AUCTION DETAIL PAGE ══ */
+.auc-detail-page{display:none;position:fixed;inset:0;background:var(--deep);z-index:400;overflow-y:auto;}
+.auc-detail-page.open{display:block;}
+.auc-detail-inner{max-width:960px;margin:0 auto;padding:36px 20px 80px;}
+.page-back{display:flex;align-items:center;gap:10px;color:var(--gold);cursor:pointer;margin-bottom:24px;font-size:15px;padding:8px 0;}
+.page-back:hover{opacity:.8;}
+
+/* BIG GALLERY */
+.big-gallery{border-radius:16px;overflow:hidden;position:relative;background:var(--deep3);margin-bottom:16px;}
+.big-slides{display:flex;height:440px;transition:transform .45s cubic-bezier(.4,0,.2,1);}
+.big-slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:80px;}
+.b-nav{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 16px;}
+.b-btn{background:rgba(0,0,0,.65);border:1px solid rgba(201,168,76,.5);color:var(--gold);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all .3s;backdrop-filter:blur(4px);}
+.b-btn:hover{background:var(--gold);color:var(--deep);}
+.b-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;}
+.b-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s;}
+.b-dot.active{background:var(--gold);width:22px;border-radius:4px;}
+.b-count{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.7);color:white;font-size:13px;padding:4px 12px;border-radius:20px;}
+
+.thumb-row{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px;}
+.thumb-row::-webkit-scrollbar{height:3px;}
+.thumb-row::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+.thumb{width:80px;height:62px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all .3s;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--deep3);font-size:24px;}
+.thumb.active{border-color:var(--gold);}
+
+/* BIG COUNTDOWN */
+.big-cd-box{background:var(--deep2);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:24px;text-align:center;margin-bottom:22px;}
+.big-cd-box h4{font-size:13px;color:rgba(253,250,244,.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.big-cd-row{display:flex;justify-content:center;gap:10px;}
+.bcd-b{background:rgba(0,0,0,.35);border:1px solid rgba(201,168,76,.15);border-radius:10px;padding:14px 18px;min-width:72px;}
+.bcd-n{font-family:'Amiri',serif;font-size:38px;color:var(--gold);display:block;line-height:1;}
+.bcd-l{font-size:11px;color:rgba(253,250,244,.4);display:block;margin-top:3px;}
+.bcd-sep{font-size:30px;color:rgba(201,168,76,.35);align-self:center;margin-top:-12px;}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.detail-box{background:var(--deep2);border:1px solid rgba(201,168,76,.12);border-radius:12px;padding:22px;}
+.detail-box h3{font-family:'Amiri',serif;font-size:20px;color:var(--gold);margin-bottom:14px;}
+.drow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.drow:last-child{border-bottom:none;}
+.dk{color:rgba(253,250,244,.45);font-size:14px;}
+.dv{color:var(--white);font-size:14px;font-weight:500;text-align:left;}
+
+.bid-section{background:linear-gradient(135deg,var(--deep2),var(--deep3));border:1px solid rgba(201,168,76,.18);border-radius:12px;padding:22px;}
+.bid-section h3{font-family:'Amiri',serif;font-size:20px;color:var(--white);margin-bottom:6px;}
+.curr-bid{font-family:'Amiri',serif;font-size:38px;color:var(--gold);margin:10px 0;}
+.bid-hist{max-height:190px;overflow-y:auto;margin:14px 0;}
+.bid-hist::-webkit-scrollbar{width:3px;}
+.bid-hist::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+.bitem{display:flex;justify-content:space-between;padding:8px 12px;background:rgba(255,255,255,.03);border-radius:6px;margin-bottom:5px;font-size:13px;}
+.bitem:first-child{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);}
+.bwinner{color:var(--gold);font-weight:700;}
+
+/* REGISTER MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:600;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--deep2);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:48px;width:90%;max-width:500px;position:relative;animation:slideUp .4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.08);border:none;color:white;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .3s;}
+.modal-close:hover{background:rgba(229,62,62,.4);}
+.modal h3{font-family:'Amiri',serif;font-size:26px;color:var(--gold);margin-bottom:6px;}
+.modal-auc-name{color:var(--gold-light);font-size:15px;margin-bottom:24px;}
+.modal-form{display:flex;flex-direction:column;gap:14px;}
+.modal-form input{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:13px 16px;color:var(--white);font-size:15px;font-family:'Tajawal',sans-serif;outline:none;transition:border-color .3s;}
+.modal-form input:focus{border-color:var(--gold);}
+.modal-form input::placeholder{color:rgba(253,250,244,.3);}
+.success-msg{display:none;text-align:center;padding:16px 0;}
+.success-msg .chk{font-size:54px;margin-bottom:12px;}
+.success-msg h4{font-family:'Amiri',serif;font-size:24px;color:var(--gold);margin-bottom:8px;}
+.success-msg p{color:rgba(253,250,244,.6);font-size:14px;}
+
+/* MY ACCOUNT */
+.account-page{display:none;position:fixed;inset:0;background:var(--deep);z-index:350;overflow-y:auto;}
+.account-page.open{display:block;}
+.acc-inner{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+.acc-back{display:flex;align-items:center;gap:10px;color:var(--gold);cursor:pointer;margin-bottom:30px;font-size:15px;}
+.acc-back:hover{opacity:.8;}
+.acc-header{background:linear-gradient(135deg,var(--deep2),var(--deep3));border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:32px;display:flex;align-items:center;gap:24px;margin-bottom:24px;}
+.acc-avatar{width:78px;height:78px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--deep);font-family:'Amiri',serif;font-weight:700;flex-shrink:0;}
+.acc-name{font-family:'Amiri',serif;font-size:28px;color:var(--white);}
+.acc-sub{color:rgba(253,250,244,.5);font-size:15px;margin-top:4px;}
+.acc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+.acc-stat{background:var(--deep2);border:1px solid rgba(201,168,76,.12);border-radius:12px;padding:18px;text-align:center;}
+.acc-stat-n{font-family:'Amiri',serif;font-size:28px;color:var(--gold);}
+.acc-stat-l{font-size:13px;color:rgba(253,250,244,.5);margin-top:4px;}
+.bids-hist h3{font-family:'Amiri',serif;font-size:24px;color:var(--gold);margin-bottom:18px;}
+.bid-card{background:var(--deep2);border:1px solid rgba(201,168,76,.1);border-radius:12px;padding:20px;margin-bottom:12px;cursor:pointer;transition:all .3s;}
+.bid-card:hover{border-color:rgba(201,168,76,.3);transform:translateX(-4px);}
+.bc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.bc-title{font-family:'Amiri',serif;font-size:18px;color:var(--white);}
+.bc-badge{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;}
+.st-win{background:rgba(56,161,105,.2);color:#68D391;}
+.st-reg{background:rgba(201,168,76,.15);color:var(--gold);}
+.st-end{background:rgba(255,255,255,.06);color:rgba(253,250,244,.4);}
+.bc-meta{display:flex;gap:16px;font-size:13px;color:rgba(253,250,244,.5);flex-wrap:wrap;}
+.bc-bid{font-family:'Amiri',serif;font-size:20px;color:var(--gold);margin-top:8px;}
+.bc-date{font-size:12px;color:rgba(253,250,244,.3);margin-top:6px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--gold);color:var(--deep);padding:13px 28px;border-radius:50px;font-weight:700;font-size:15px;z-index:9999;transition:transform .4s ease;box-shadow:0 8px 30px rgba(0,0,0,.4);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+.fade-in{opacity:0;transform:translateY(28px);transition:all .7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+.ornament{text-align:center;color:rgba(201,168,76,.3);font-size:22px;margin:0 auto 40px;letter-spacing:8px;}
+
+/* ══════════════════════════════════
+   TABLET  ≤ 1024px
+══════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-stats{right:30px;gap:16px;}
+  .stat{padding:12px 18px;}
+  .auctions-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+}
+
+/* ══════════════════════════════════
+   MOBILE  ≤ 768px
+══════════════════════════════════ */
+@media(max-width:768px){
+
+  /* lang bar */
+  .lang-bar{padding:8px 16px;justify-content:center;}
+
+  /* header */
+  header{padding:0 16px;height:64px;}
+  .logo-text span{display:none;}
+  nav{display:none;}
+  .hamburger{display:flex;}
+
+  /* hero */
+  .hero{height:auto;min-height:100svh;padding-bottom:40px;align-items:flex-end;}
+  .hero-content{padding:100px 20px 0;max-width:100%;}
+  .hero-content h2{font-size:clamp(32px,8vw,52px);}
+  .hero-content p{font-size:16px;margin-bottom:28px;}
+  .hero-btns{flex-direction:column;gap:12px;}
+  .btn-primary,.btn-secondary{width:100%;padding:14px;text-align:center;}
+  .hero-stats{position:relative;bottom:auto;right:auto;margin:28px 20px 0;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .stat{flex:1;min-width:90px;padding:12px 10px;}
+  .stat-num{font-size:22px;}
+
+  /* sections */
+  section{padding:50px 16px;}
+  .section-header h2{font-size:28px;}
+  .section-header p{font-size:14px;}
+
+  /* auctions grid — single column */
+  .auctions-grid{grid-template-columns:1fr;gap:20px;}
+  .card-gallery{height:200px;}
+  .cd-n{font-size:19px;}
+  .cd-b{padding:0 8px;}
+  .card-title{font-size:17px;}
+  .card-footer{flex-wrap:wrap;gap:10px;}
+  .card-footer>div:first-child{flex:1;}
+
+  /* agreements form */
+  .agree-tabs{gap:8px;}
+  .tab-btn{padding:10px 18px;font-size:14px;}
+  .agree-form-container{padding:24px 16px;border-radius:14px;}
+  .form-title{font-size:22px;}
+  .form-grid{grid-template-columns:1fr;}
+
+  /* auction detail page */
+  .auc-detail-inner{padding:16px 14px 80px;}
+  .page-back{font-size:14px;}
+  .big-slides{height:240px;}
+  .big-slide{font-size:56px;}
+  .b-btn{width:36px;height:36px;font-size:16px;}
+  .thumb{width:64px;height:50px;font-size:20px;}
+  .big-cd-box{padding:16px 12px;}
+  .big-cd-box h4{font-size:11px;margin-bottom:12px;}
+  .bcd-b{padding:10px 10px;min-width:54px;}
+  .bcd-n{font-size:26px;}
+  .bcd-sep{font-size:22px;}
+  .detail-grid{grid-template-columns:1fr;}
+  .curr-bid{font-size:28px;}
+
+  /* register modal */
+  .modal{padding:28px 18px;width:95%;border-radius:16px;}
+  .modal h3{font-size:22px;}
+
+  /* account page */
+  .acc-inner{padding:20px 14px 100px;}
+  .acc-header{flex-direction:column;text-align:center;gap:14px;padding:24px 16px;}
+  .acc-avatar{width:64px;height:64px;font-size:26px;}
+  .acc-name{font-size:22px;}
+  .acc-stats{grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  .acc-stat-n{font-size:22px;}
+  .bc-meta{gap:10px;font-size:12px;}
+  .bc-title{font-size:15px;}
+  .bc-bid{font-size:17px;}
+
+  /* footer */
+  .footer-grid{grid-template-columns:1fr;gap:24px;}
+  footer{padding:40px 16px 24px;}
+
+  /* toast */
+  .toast{width:90%;text-align:center;font-size:14px;}
+}
+
+/* ══════════════════════════════════
+   SMALL MOBILE  ≤ 400px
+══════════════════════════════════ */
+@media(max-width:400px){
+  .hero-content h2{font-size:28px;}
+  .stat{min-width:80px;}
+  .stat-num{font-size:20px;}
+  .acc-stats{grid-template-columns:1fr 1fr;}
+  .bcd-b{min-width:46px;padding:8px 6px;}
+  .bcd-n{font-size:22px;}
+  .big-slides{height:200px;}
+  .big-slide{font-size:44px;}
+  .price-value{font-size:18px;}
+}
+
+/* iOS safe area */
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+  .mobile-nav-panel{padding-bottom:calc(40px + env(safe-area-inset-bottom));}
+  .acc-inner{padding-bottom:calc(80px + env(safe-area-inset-bottom));}
+}
+
+/* ── LOGIN MODAL ── */
+.login-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:700;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+.login-modal-overlay.open{display:flex;}
+.login-modal{background:var(--deep2);border:1px solid rgba(201,168,76,.35);border-radius:20px;padding:44px 36px;width:90%;max-width:440px;position:relative;animation:slideUp .35s ease;}
+.login-modal .modal-close{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.08);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;}
+.login-modal .modal-close:hover{background:rgba(229,62,62,.4);}
+.login-modal h3{font-family:'Amiri',serif;font-size:26px;color:var(--gold);margin-bottom:6px;}
+.login-modal .sub{font-size:14px;color:rgba(253,250,244,.45);margin-bottom:28px;}
+.login-tabs{display:flex;gap:8px;margin-bottom:26px;border-bottom:1px solid rgba(201,168,76,.15);padding-bottom:14px;}
+.ltab{background:none;border:none;color:rgba(253,250,244,.45);font-size:15px;font-family:'Tajawal',sans-serif;cursor:pointer;padding:6px 16px;border-radius:8px;transition:all .3s;}
+.ltab.active{background:rgba(201,168,76,.15);color:var(--gold);font-weight:700;}
+.login-form{display:flex;flex-direction:column;gap:14px;}
+.login-form input{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:13px 16px;color:var(--white);font-size:15px;font-family:'Tajawal',sans-serif;outline:none;transition:border-color .3s;}
+.login-form input:focus{border-color:var(--gold);}
+.login-form input::placeholder{color:rgba(253,250,244,.3);}
+.login-form .hint{font-size:12px;color:rgba(253,250,244,.3);margin-top:-6px;}
+.login-err{background:rgba(229,62,62,.15);border:1px solid rgba(229,62,62,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#FC8181;display:none;}
+
+/* ── BID INPUT ── */
+.bid-input-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.bid-amount-input{flex:1;min-width:140px;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:12px 16px;color:var(--white);font-size:17px;font-family:'Tajawal',sans-serif;outline:none;transition:border-color .3s;}
+.bid-amount-input:focus{border-color:var(--gold);}
+.do-bid-btn{background:var(--gold);color:var(--deep);border:none;padding:12px 24px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .3s;white-space:nowrap;}
+.do-bid-btn:hover{background:var(--gold-dark);}
+.do-bid-btn:disabled{opacity:.4;cursor:not-allowed;}
+.bid-min-hint{font-size:12px;color:rgba(253,250,244,.4);margin-top:6px;}
+.bid-logged-user{display:flex;align-items:center;gap:10px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.15);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px;color:rgba(253,250,244,.6);}
+.bid-logged-user strong{color:var(--gold);}
+
+/* ── AGREEMENT SUCCESS ── */
+.agr-success{display:none;background:linear-gradient(135deg,var(--deep2),var(--deep3));border:1px solid rgba(56,161,105,.3);border-radius:16px;padding:36px;text-align:center;max-width:760px;margin:0 auto;}
+.agr-success .chk{font-size:60px;margin-bottom:12px;}
+.agr-success h3{font-family:'Amiri',serif;font-size:26px;color:#68D391;margin-bottom:8px;}
+.agr-success .ref{background:rgba(0,0,0,.3);border-radius:10px;padding:14px 20px;margin:18px 0;font-size:13px;color:rgba(253,250,244,.6);}
+.agr-success .ref strong{color:var(--gold);font-size:18px;display:block;margin-top:6px;}
+@media(max-width:768px){
+  .login-modal{padding:30px 18px;}
+  .bid-input-row{flex-direction:column;}
+  .do-bid-btn{width:100%;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('ar',this)">العربية</button>
+  <button class="lang-btn" onclick="setLang('fa',this)">فارسی</button>
+  <button class="lang-btn" onclick="setLang('en',this)">English</button>
+</div>
+
+<header>
+  <div class="logo">
+    <svg width="46" height="46" viewBox="0 0 50 50">
+      <polygon points="25,3 47,16 47,34 25,47 3,34 3,16" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <polygon points="25,9 41,18 41,32 25,41 9,32 9,18" fill="none" stroke="#C9A84C" stroke-width=".5" opacity=".4"/>
+      <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" font-family="Amiri,serif" font-size="16" fill="#C9A84C">م</text>
+    </svg>
+    <div class="logo-text">
+      <h1 data-k="brand">ملاك عُمان</h1>
+      <span data-k="brandSub">العقارات والمزادات</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#auctions" data-k="nav_auctions">المزادات</a>
+    <a href="#agreements" data-k="nav_agreements">الاتفاقيات</a>
+    <a href="#about" data-k="nav_about">من نحن</a>
+    <a class="my-account-btn" onclick="openAccPage()" data-k="nav_account">حسابي</a>
+    <a class="admin-btn" onclick="window.location.href='admin.html'" data-k="nav_admin">لوحة التحكم</a>
+  </nav>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav" id="mobileNav" onclick="if(event.target===this)closeMobileNav()">
+  <div class="mobile-nav-panel">
+    <a href="#auctions" onclick="closeMobileNav()" data-k="nav_auctions">🏛 المزادات</a>
+    <a href="#agreements" onclick="closeMobileNav()" data-k="nav_agreements">📋 الاتفاقيات</a>
+    <a href="#about" onclick="closeMobileNav()" data-k="nav_about">🕌 من نحن</a>
+    <a class="m-account" onclick="closeMobileNav();openAccPage()" data-k="nav_account">👤 حسابي</a>
+    <a class="m-admin" onclick="closeMobileNav();window.location.href='admin.html'" data-k="nav_admin">⚙️ لوحة التحكم</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-city" viewBox="0 0 1400 400" preserveAspectRatio="none">
+    <g fill="#C9A84C">
+      <rect x="0" y="200" width="1400" height="200"/>
+      <rect x="30" y="120" width="100" height="180" rx="3"/><rect x="55" y="90" width="50" height="210" rx="2"/>
+      <polygon points="80,55 105,90 55,90"/>
+      <rect x="150" y="100" width="130" height="200" rx="3"/><rect x="175" y="70" width="80" height="230" rx="2"/>
+      <rect x="310" y="80" width="150" height="220" rx="3"/><rect x="345" y="50" width="80" height="250" rx="2"/>
+      <polygon points="385,18 425,50 345,50"/>
+      <rect x="490" y="60" width="170" height="240" rx="3"/><rect x="540" y="30" width="70" height="270" rx="2"/>
+      <rect x="690" y="100" width="130" height="200" rx="3"/>
+      <rect x="860" y="70" width="150" height="230" rx="3"/><rect x="895" y="40" width="80" height="260" rx="2"/>
+      <polygon points="935,8 975,40 895,40"/>
+      <rect x="1040" y="110" width="110" height="190" rx="3"/>
+      <rect x="1180" y="120" width="130" height="180" rx="3"/>
+    </g>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-tag" data-k="heroTag">🏛 سلطنة عُمان • العقارات الفاخرة</div>
+    <h2><span data-k="heroH1">اكتشف عقارات</span><br><span style="color:var(--gold)" data-k="heroH2">عُمان الفاخرة</span></h2>
+    <p data-k="heroP">منصتك الأولى للمزادات العقارية والاتفاقيات في سلطنة عُمان. شراء، بيع، إيجار بكل ثقة وشفافية.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('auctions')" data-k="heroCta1">استعرض المزادات</button>
+      <button class="btn-secondary" onclick="scrollTo('agreements')" data-k="heroCta2">طلب عقار</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat fade-in"><span class="stat-num">١٢٠+</span><div class="stat-label" data-k="stat1">مزاد نشط</div></div>
+    <div class="stat fade-in"><span class="stat-num">٨٠٠+</span><div class="stat-label" data-k="stat2">عقار مسجل</div></div>
+    <div class="stat fade-in"><span class="stat-num">٣٥٠٠+</span><div class="stat-label" data-k="stat3">عميل موثوق</div></div>
+  </div>
+</section>
+
+<section id="auctions">
+  <div class="section-header">
+    <div class="tag" data-k="sec_auc_tag">⚡ المزادات العقارية</div>
+    <h2 data-k="sec_auc_h">المزادات الحالية والقادمة</h2>
+    <p data-k="sec_auc_p">شارك في مزادات عقارية حصرية عبر سلطنة عُمان</p>
+    <div class="gold-line"></div>
+  </div>
+  <div class="auctions-grid" id="auctions-grid"></div>
+</section>
+
+<section id="agreements">
+  <div class="section-header">
+    <div class="tag" data-k="sec_agr_tag">📋 الاتفاقيات العقارية</div>
+    <h2 data-k="sec_agr_h">طلب خدمة عقارية</h2>
+    <p data-k="sec_agr_p">سواء تريد البيع أو الشراء أو الإيجار، نحن هنا لخدمتك</p>
+    <div class="gold-line"></div>
+  </div>
+  <div class="agree-tabs" id="agree-tabs-bar">
+    <button class="tab-btn active" onclick="setAgreeType('sell',this)" data-k="tab_sell">عقار للبيع</button>
+    <button class="tab-btn" onclick="setAgreeType('rent',this)" data-k="tab_rent">عقار للإيجار</button>
+    <button class="tab-btn" onclick="setAgreeType('buy',this)" data-k="tab_buy">طلب شراء</button>
+  </div>
+  <div class="agree-form-container" id="agree-form-container">
+    <div class="form-title" data-k="form_title">تفاصيل الطلب</div>
+    <div class="form-subtitle" data-k="form_sub">سيتواصل معك فريقنا خلال 24 ساعة</div>
+    <div class="form-grid">
+      <div class="form-group"><label data-k="f_name">الاسم الكامل</label><input type="text" id="ag-name"></div>
+      <div class="form-group"><label data-k="f_phone">رقم الهاتف</label><input type="tel" id="ag-phone" placeholder="+968"></div>
+      <div class="form-group"><label data-k="f_email">البريد الإلكتروني</label><input type="email" id="ag-email"></div>
+      <div class="form-group"><label data-k="f_gov">المحافظة</label>
+        <select id="ag-gov">
+          <option data-k="gov0">اختر المحافظة</option>
+          <option data-k="gov1">مسقط</option><option data-k="gov2">صلالة / ظفار</option>
+          <option data-k="gov3">صحار / الباطنة</option><option data-k="gov4">نزوى / الداخلية</option>
+          <option data-k="gov5">مسندم</option><option data-k="gov6">الوسطى</option>
+        </select>
+      </div>
+      <div class="form-group"><label data-k="f_ptype">نوع العقار</label>
+        <select id="ag-ptype">
+          <option data-k="pt1">فيلا</option><option data-k="pt2">شقة</option>
+          <option data-k="pt3">أرض سكنية</option><option data-k="pt4">أرض تجارية</option>
+          <option data-k="pt5">مبنى تجاري</option><option data-k="pt6">مزرعة</option>
+        </select>
+      </div>
+      <div class="form-group"><label data-k="f_price">السعر المتوقع (ر.ع)</label><input type="number" id="ag-price"></div>
+      <div class="form-group full"><label data-k="f_notes">تفاصيل إضافية</label><textarea id="ag-notes" rows="4"></textarea></div>
+    </div>
+    <button class="submit-btn" onclick="submitAgreement()" data-k="btn_submit">إرسال الطلب</button>
+  </div>
+  <!-- Agreement Success -->
+  <div class="agr-success" id="agrSuccess">
+    <div class="chk">✅</div>
+    <h3 id="agr-ok-title">تم إرسال طلبك بنجاح!</h3>
+    <p style="color:rgba(253,250,244,.65);font-size:15px;line-height:1.8;margin-bottom:8px;">سيتواصل معك فريقنا خلال 24 ساعة لمتابعة طلبك.</p>
+    <div class="ref">رقم الطلب المرجعي<strong id="agr-ref-num">—</strong></div>
+    <button class="btn-primary" onclick="resetAgreement()" style="margin-top:18px;">إرسال طلب آخر</button>
+  </div>
+</section>
+
+<section id="about" style="background:linear-gradient(180deg,#0A1520,var(--deep));text-align:center;">
+  <div class="ornament">◆ ❖ ◆</div>
+  <div class="section-header">
+    <div class="tag" data-k="about_tag">🕌 من نحن</div>
+    <h2 data-k="about_h">ملاك عُمان للعقارات</h2>
+    <p style="max-width:640px;color:rgba(253,250,244,.65);line-height:2;font-size:16px;margin:16px auto 0;" data-k="about_p">منصة عقارية عُمانية رائدة تجمع بين أفضل المزادات والاتفاقيات العقارية.</p>
+    <div class="gold-line"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3 data-k="brand">ملاك عُمان</h3><p data-k="footer_p">منصتك الأولى للعقارات والمزادات في سلطنة عُمان.</p></div>
+    <div class="footer-col"><h4 data-k="footer_links">روابط سريعة</h4><ul>
+      <li data-k="nav_auctions">المزادات</li><li data-k="nav_agreements">الاتفاقيات</li><li data-k="nav_about">من نحن</li>
+    </ul></div>
+    <div class="footer-col"><h4 data-k="footer_govs">المحافظات</h4><ul>
+      <li>مسقط</li><li>ظفار</li><li>الباطنة</li><li>الداخلية</li>
+    </ul></div>
+    <div class="footer-col"><h4 data-k="footer_contact">تواصل معنا</h4><ul>
+      <li>📞 +968 2XXX XXXX</li><li>✉ info@mulakoman.om</li><li>🕌 مسقط، عُمان</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">© 2025 ملاك عُمان — Mulak Oman. All Rights Reserved.</div>
+</footer>
+
+<!-- ══ AUCTION DETAIL PAGE ══ -->
+<div class="auc-detail-page" id="aucDetailPage">
+  <div class="auc-detail-inner">
+    <div class="page-back" onclick="closeAucDetail()">← <span data-k="back">رجوع إلى المزادات</span></div>
+    <div class="big-gallery">
+      <div class="big-slides" id="bigSlides"></div>
+      <div class="b-nav">
+        <button class="b-btn" onclick="bigNav(-1)">&#8249;</button>
+        <button class="b-btn" onclick="bigNav(1)">&#8250;</button>
+      </div>
+      <div class="b-dots" id="bigDots"></div>
+      <div class="b-count" id="bigCount">1/1</div>
+    </div>
+    <div class="thumb-row" id="thumbRow"></div>
+    <div class="big-cd-box">
+      <h4 id="bigCdTitle">—</h4>
+      <div class="big-cd-row">
+        <div class="bcd-b"><span class="bcd-n" id="bcd-d">00</span><span class="bcd-l" data-k="cd_d">يوم</span></div>
+        <div class="bcd-sep">:</div>
+        <div class="bcd-b"><span class="bcd-n" id="bcd-h">00</span><span class="bcd-l" data-k="cd_h">ساعة</span></div>
+        <div class="bcd-sep">:</div>
+        <div class="bcd-b"><span class="bcd-n" id="bcd-m">00</span><span class="bcd-l" data-k="cd_m">دقيقة</span></div>
+        <div class="bcd-sep">:</div>
+        <div class="bcd-b"><span class="bcd-n" id="bcd-s">00</span><span class="bcd-l" data-k="cd_s">ثانية</span></div>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-box">
+        <h3 data-k="prop_details">تفاصيل العقار</h3>
+        <div id="propRows"></div>
+      </div>
+      <div class="bid-section">
+        <h3 data-k="bid_sec">المزايدة</h3>
+        <div style="font-size:13px;color:rgba(253,250,244,.5);margin-bottom:2px;" data-k="curr_bid">السعر الحالي</div>
+        <div class="curr-bid" id="currBid">—</div>
+        <div class="bid-hist" id="bidHist"></div>
+        <div id="bid-controls-wrap"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REGISTER MODAL (legacy - kept for compat) ══ -->
+<div class="modal-overlay" id="regModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeReg()">✕</button>
+    <div id="reg-form-wrap">
+      <h3 data-k="reg_title">التسجيل للمزاد</h3>
+      <div class="modal-auc-name" id="reg-auc-name"></div>
+      <div class="modal-form">
+        <input type="text" id="r-name" data-k-ph="ph_name" placeholder="الاسم الكامل">
+        <input type="tel" id="r-phone" placeholder="+968 XXXX XXXX">
+        <input type="email" id="r-email" data-k-ph="ph_email" placeholder="البريد الإلكتروني">
+        <button class="submit-btn" onclick="doRegister()" data-k="btn_register">تسجيل والمشاركة</button>
+      </div>
+    </div>
+    <div class="success-msg" id="reg-success">
+      <div class="chk">✅</div>
+      <h4 data-k="reg_ok">تم التسجيل بنجاح!</h4>
+      <p data-k="reg_ok_p">سيتواصل معك فريقنا لتأكيد مشاركتك في المزاد</p>
+      <button class="submit-btn" style="margin-top:18px;" onclick="closeReg();openAccPage()" data-k="view_acc">عرض حسابي</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOGIN / REGISTER MODAL ══ -->
+<div class="login-modal-overlay" id="loginModal">
+  <div class="login-modal">
+    <button class="modal-close" onclick="closeLoginModal()">✕</button>
+    <h3>🔐 <span id="lm-title">تسجيل الدخول للمزايدة</span></h3>
+    <div class="sub" id="lm-sub" style="color:rgba(253,250,244,.5);font-size:14px;margin-bottom:20px;"></div>
+    <div class="login-tabs">
+      <button class="ltab active" id="ltab-login" onclick="switchLoginTab('login')">تسجيل الدخول</button>
+      <button class="ltab" id="ltab-reg" onclick="switchLoginTab('register')">حساب جديد</button>
+    </div>
+    <div id="lf-login" class="login-form">
+      <div class="login-err" id="login-err"></div>
+      <input type="tel" id="l-phone" placeholder="رقم الهاتف (+968...)">
+      <input type="password" id="l-pass" placeholder="كلمة المرور">
+      <button class="submit-btn" onclick="doLogin()">دخول والمزايدة →</button>
+    </div>
+    <div id="lf-reg" class="login-form" style="display:none;">
+      <div class="login-err" id="reg-err"></div>
+      <input type="text" id="lr-name" placeholder="الاسم الكامل">
+      <input type="tel" id="lr-phone" placeholder="رقم الهاتف (+968...)">
+      <input type="email" id="lr-email" placeholder="البريد الإلكتروني (اختياري)">
+      <input type="password" id="lr-pass" placeholder="كلمة المرور (6 أحرف+)">
+      <input type="password" id="lr-pass2" placeholder="تأكيد كلمة المرور">
+      <div class="hint" style="font-size:12px;color:rgba(253,250,244,.35);">رقم الهاتف وكلمة المرور للدخول لاحقاً</div>
+      <button class="submit-btn" onclick="doRegisterUser()">إنشاء الحساب والمزايدة →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MY ACCOUNT ══ -->
+<div class="account-page" id="accPage">
+  <div class="acc-inner">
+    <div class="acc-back" onclick="closeAccPage()">← <span data-k="back_home">العودة للرئيسية</span></div>
+    <div class="acc-header">
+      <div class="acc-avatar" id="av-letter">؟</div>
+      <div>
+        <div class="acc-name" id="av-name">—</div>
+        <div class="acc-sub" id="av-phone">—</div>
+        <div class="acc-sub" id="av-email" style="font-size:13px;opacity:.6;">—</div>
+      </div>
+      <button onclick="doLogout()" style="margin-right:auto;background:rgba(229,62,62,.15);border:1px solid rgba(229,62,62,.3);color:#FC8181;padding:8px 18px;border-radius:8px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13px;">خروج</button>
+    </div>
+    <div class="acc-stats">
+      <div class="acc-stat"><div class="acc-stat-n" id="av-total">0</div><div class="acc-stat-l" data-k="acc_total">المشاركات</div></div>
+      <div class="acc-stat"><div class="acc-stat-n" id="av-live">0</div><div class="acc-stat-l" data-k="acc_live">جارية</div></div>
+      <div class="acc-stat"><div class="acc-stat-n" id="av-ended">0</div><div class="acc-stat-l" data-k="acc_ended">منتهية</div></div>
+    </div>
+    <div class="bids-hist">
+      <h3 data-k="acc_hist">سجل المزايدات</h3>
+      <div id="av-bids"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav" id="bottomNav">
+  <a class="bn-item active" onclick="scrollTo('auctions');setBottomActive(this)">
+    <span class="bn-icon">🏛</span><span class="bn-label" data-k="nav_auctions">المزادات</span>
+  </a>
+  <a class="bn-item" onclick="scrollTo('agreements');setBottomActive(this)">
+    <span class="bn-icon">📋</span><span class="bn-label" data-k="nav_agreements">الاتفاقيات</span>
+  </a>
+  <a class="bn-item" onclick="openAccPage();setBottomActive(this)">
+    <span class="bn-icon">👤</span><span class="bn-label" data-k="nav_account">حسابي</span>
+  </a>
+  <a class="bn-item" onclick="scrollTo('about');setBottomActive(this)">
+    <span class="bn-icon">🕌</span><span class="bn-label" data-k="nav_about">من نحن</span>
+  </a>
+</nav>
+
+<!-- LIGHTBOX -->
+<div id="photoLightbox" onclick="closeLightbox()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:9998;align-items:center;justify-content:center;flex-direction:column;gap:14px;">
+  <img id="lbImg" style="max-width:95vw;max-height:82vh;border-radius:10px;object-fit:contain;" src="" alt="">
+  <div id="lbNav" style="display:flex;gap:20px;align-items:center;">
+    <button onclick="event.stopPropagation();lbNav(-1)" style="background:rgba(255,255,255,.1);border:1px solid rgba(201,168,76,.4);color:var(--gold);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;">&#8249;</button>
+    <span id="lbCount" style="color:rgba(253,250,244,.5);font-size:14px;min-width:60px;text-align:center;"></span>
+    <button onclick="event.stopPropagation();lbNav(1)" style="background:rgba(255,255,255,.1);border:1px solid rgba(201,168,76,.4);color:var(--gold);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;">&#8250;</button>
+  </div>
+  <button onclick="closeLightbox()" style="position:absolute;top:18px;right:18px;background:rgba(255,255,255,.1);border:none;color:white;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;">✕</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<style>
+/* ── LOGIN MODAL ── */
+.login-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:700;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+.login-modal-overlay.open{display:flex;}
+.login-modal{background:var(--deep2);border:1px solid rgba(201,168,76,.35);border-radius:20px;padding:44px 36px;width:90%;max-width:440px;position:relative;animation:slideUp .35s ease;max-height:90vh;overflow-y:auto;}
+.login-modal h3{font-family:'Amiri',serif;font-size:24px;color:var(--gold);margin-bottom:6px;}
+.login-tabs{display:flex;gap:8px;margin-bottom:22px;border-bottom:1px solid rgba(201,168,76,.15);padding-bottom:12px;}
+.ltab{background:none;border:none;color:rgba(253,250,244,.45);font-size:15px;font-family:'Tajawal',sans-serif;cursor:pointer;padding:6px 16px;border-radius:8px;transition:all .3s;}
+.ltab.active{background:rgba(201,168,76,.15);color:var(--gold);font-weight:700;}
+.login-form{display:flex;flex-direction:column;gap:13px;}
+.login-form input{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:13px 16px;color:var(--white);font-size:15px;font-family:'Tajawal',sans-serif;outline:none;transition:border-color .3s;}
+.login-form input:focus{border-color:var(--gold);}
+.login-form input::placeholder{color:rgba(253,250,244,.3);}
+.login-err{background:rgba(229,62,62,.15);border:1px solid rgba(229,62,62,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#FC8181;display:none;margin-bottom:4px;}
+/* ── BID CONTROLS ── */
+.bid-input-row{display:flex;gap:10px;margin-top:14px;}
+.bid-amount-input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:12px 16px;color:var(--white);font-size:17px;font-family:'Tajawal',sans-serif;outline:none;transition:border-color .3s;}
+.bid-amount-input:focus{border-color:var(--gold);}
+.do-bid-btn{background:var(--gold);color:var(--deep);border:none;padding:12px 22px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .3s;white-space:nowrap;}
+.do-bid-btn:hover{background:var(--gold-dark);}
+.bid-min-hint{font-size:12px;color:rgba(253,250,244,.4);margin-top:6px;}
+.bid-logged-user{display:flex;align-items:center;gap:10px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.15);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px;color:rgba(253,250,244,.6);flex-wrap:wrap;}
+.bid-logged-user strong{color:var(--gold);}
+/* ── AGREEMENT SUCCESS ── */
+.agr-success{display:none;background:linear-gradient(135deg,var(--deep2),var(--deep3));border:1px solid rgba(56,161,105,.3);border-radius:16px;padding:40px;text-align:center;max-width:760px;margin:0 auto;}
+.agr-success .chk{font-size:60px;margin-bottom:14px;}
+.agr-success h3{font-family:'Amiri',serif;font-size:26px;color:#68D391;margin-bottom:10px;}
+.agr-success .ref{background:rgba(0,0,0,.3);border-radius:10px;padding:14px 20px;margin:18px 0;font-size:13px;color:rgba(253,250,244,.55);}
+.agr-success .ref strong{color:var(--gold);font-size:20px;display:block;margin-top:6px;letter-spacing:2px;}
+/* ── BOTTOM NAV ── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:190;background:var(--deep2);border-top:1px solid rgba(201,168,76,.2);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(12px);}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 4px;cursor:pointer;border:none;background:none;text-decoration:none;color:rgba(253,250,244,.4);transition:color .25s;-webkit-tap-highlight-color:transparent;}
+.bn-item.active{color:var(--gold);}
+.bn-icon{font-size:20px;line-height:1;}
+.bn-label{font-size:10px;font-family:'Tajawal',sans-serif;font-weight:500;}
+@media(max-width:768px){
+  .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);}
+  body{padding-bottom:65px;}
+  .auc-detail-page .auc-detail-inner,.acc-inner{padding-bottom:100px;}
+  .bid-input-row{flex-direction:column;}
+  .do-bid-btn{width:100%;}
+  .login-modal{padding:28px 18px;}
+}
+</style>
+
+<script>
+// ══════════════════════════════════════════
+// i18n
+// ══════════════════════════════════════════
+const T = {
+  ar:{
+    brand:'ملاك عُمان',brandSub:'العقارات والمزادات',
+    nav_auctions:'المزادات',nav_agreements:'الاتفاقيات',nav_about:'من نحن',nav_account:'حسابي',nav_admin:'لوحة التحكم',
+    heroTag:'🏛 سلطنة عُمان • العقارات الفاخرة',heroH1:'اكتشف عقارات',heroH2:'عُمان الفاخرة',
+    heroP:'منصتك الأولى للمزادات العقارية والاتفاقيات في سلطنة عُمان. شراء، بيع، إيجار بكل ثقة وشفافية.',
+    heroCta1:'استعرض المزادات',heroCta2:'طلب عقار',
+    stat1:'مزاد نشط',stat2:'عقار مسجل',stat3:'عميل موثوق',
+    sec_auc_tag:'⚡ المزادات العقارية',sec_auc_h:'المزادات الحالية والقادمة',sec_auc_p:'شارك في مزادات عقارية حصرية عبر سلطنة عُمان',
+    sec_agr_tag:'📋 الاتفاقيات العقارية',sec_agr_h:'طلب خدمة عقارية',sec_agr_p:'سواء تريد البيع أو الشراء أو الإيجار، نحن هنا لخدمتك',
+    tab_sell:'عقار للبيع',tab_rent:'عقار للإيجار',tab_buy:'طلب شراء',
+    form_title:'تفاصيل الطلب',form_sub:'سيتواصل معك فريقنا خلال 24 ساعة',
+    f_name:'الاسم الكامل',f_phone:'رقم الهاتف',f_email:'البريد الإلكتروني',f_gov:'المحافظة',f_ptype:'نوع العقار',f_price:'السعر المتوقع (ر.ع)',f_notes:'تفاصيل إضافية',
+    gov0:'اختر المحافظة',gov1:'مسقط',gov2:'صلالة / ظفار',gov3:'صحار / الباطنة',gov4:'نزوى / الداخلية',gov5:'مسندم',gov6:'الوسطى',
+    pt1:'فيلا',pt2:'شقة',pt3:'أرض سكنية',pt4:'أرض تجارية',pt5:'مبنى تجاري',pt6:'مزرعة',
+    btn_submit:'إرسال الطلب',btn_register:'تسجيل والمشاركة',
+    about_tag:'🕌 من نحن',about_h:'ملاك عُمان للعقارات',about_p:'منصة عقارية عُمانية رائدة تجمع بين أفضل المزادات والاتفاقيات العقارية.',
+    footer_links:'روابط سريعة',footer_govs:'المحافظات',footer_contact:'تواصل معنا',footer_p:'منصتك الأولى للعقارات والمزادات.',
+    back:'رجوع إلى المزادات',back_home:'العودة للرئيسية',
+    cd_d:'يوم',cd_h:'ساعة',cd_m:'دقيقة',cd_s:'ثانية',
+    cd_starts:'يبدأ المزاد خلال',cd_ends:'الوقت المتبقي',cd_done:'انتهى المزاد',
+    lbl_live:'مباشر',lbl_upcoming:'قادم',lbl_ended:'منتهي',
+    lbl_start:'سعر البداية',lbl_bid:'مزايدة',lbl_view:'عرض المزاد',
+    prop_details:'تفاصيل العقار',bid_sec:'المزايدة',curr_bid:'السعر الحالي',join_bid:'المشاركة في المزاد',
+    reg_title:'التسجيل للمزاد',reg_ok:'تم التسجيل!',reg_ok_p:'سيتواصل معك فريقنا',view_acc:'عرض حسابي',
+    acc_total:'المشاركات',acc_live:'جارية',acc_ended:'منتهية',acc_hist:'سجل المزايدات',
+    ph_name:'الاسم الكامل',ph_email:'البريد الإلكتروني',
+    no_bids:'لم تشارك في أي مزاد بعد',st_win:'رابح',st_reg:'مسجل',st_end:'منتهي',
+    k_type:'النوع',k_area:'المساحة',k_rooms:'الغرف',k_floors:'الطوابق',k_age:'العمر',k_loc:'الموقع'
+  },
+  fa:{
+    brand:'ملاک عمان',brandSub:'املاک و مزایدات',
+    nav_auctions:'مزایدات',nav_agreements:'قراردادها',nav_about:'درباره ما',nav_account:'حساب من',nav_admin:'پنل مدیریت',
+    heroTag:'🏛 سلطنت عمان • املاک لوکس',heroH1:'کشف کنید',heroH2:'بهترین‌های عمان',
+    heroP:'پلتفرم اول شما برای مزایدات و قراردادهای ملکی در سلطنت عمان.',
+    heroCta1:'مزایدات را ببینید',heroCta2:'درخواست ملک',
+    stat1:'مزایده فعال',stat2:'ملک ثبت‌شده',stat3:'مشتری موثق',
+    sec_auc_tag:'⚡ مزایدات ملکی',sec_auc_h:'مزایدات فعلی و آینده',sec_auc_p:'در مزایدات اختصاصی در سراسر عمان شرکت کنید',
+    sec_agr_tag:'📋 قراردادهای ملکی',sec_agr_h:'درخواست خدمات ملکی',sec_agr_p:'چه بخواهید بفروشید، بخرید یا اجاره دهید',
+    tab_sell:'ملک برای فروش',tab_rent:'ملک برای اجاره',tab_buy:'درخواست خرید',
+    form_title:'جزئیات درخواست',form_sub:'تیم ما ظرف ۲۴ ساعت با شما تماس می‌گیرد',
+    f_name:'نام کامل',f_phone:'شماره تلفن',f_email:'ایمیل',f_gov:'استان',f_ptype:'نوع ملک',f_price:'قیمت (ریال)',f_notes:'جزئیات بیشتر',
+    gov0:'استان را انتخاب کنید',gov1:'مسقط',gov2:'صلاله / ظفار',gov3:'صحار / باطنه',gov4:'نزوی / داخلیه',gov5:'مسندم',gov6:'الوسطی',
+    pt1:'ویلا',pt2:'آپارتمان',pt3:'زمین مسکونی',pt4:'زمین تجاری',pt5:'ساختمان تجاری',pt6:'مزرعه',
+    btn_submit:'ارسال درخواست',btn_register:'ثبت‌نام و شرکت',
+    about_tag:'🕌 درباره ما',about_h:'ملاک عمان',about_p:'پلتفرم پیشرو عمانی برای مزایدات و قراردادهای ملکی.',
+    footer_links:'لینک‌های سریع',footer_govs:'استان‌ها',footer_contact:'تماس با ما',footer_p:'پلتفرم اول شما برای مزایدات.',
+    back:'بازگشت به مزایدات',back_home:'بازگشت به خانه',
+    cd_d:'روز',cd_h:'ساعت',cd_m:'دقیقه',cd_s:'ثانیه',
+    cd_starts:'مزایده شروع می‌شود',cd_ends:'زمان باقیمانده',cd_done:'مزایده پایان یافت',
+    lbl_live:'زنده',lbl_upcoming:'آینده',lbl_ended:'پایان',
+    lbl_start:'قیمت شروع',lbl_bid:'پیشنهاد',lbl_view:'مشاهده',
+    prop_details:'جزئیات ملک',bid_sec:'مزایده',curr_bid:'قیمت فعلی',join_bid:'شرکت در مزایده',
+    reg_title:'ثبت‌نام در مزایده',reg_ok:'ثبت‌نام موفق!',reg_ok_p:'تیم ما با شما تماس خواهد گرفت',view_acc:'حساب من',
+    acc_total:'کل مشارکت‌ها',acc_live:'در جریان',acc_ended:'پایان‌یافته',acc_hist:'تاریخچه',
+    ph_name:'نام کامل',ph_email:'ایمیل',
+    no_bids:'هنوز در هیچ مزایده‌ای شرکت نکرده‌اید',st_win:'برنده',st_reg:'ثبت‌نام شده',st_end:'پایان',
+    k_type:'نوع',k_area:'مساحت',k_rooms:'اتاق',k_floors:'طبقات',k_age:'سن',k_loc:'موقعیت'
+  },
+  en:{
+    brand:'Mulak Oman',brandSub:'Real Estate & Auctions',
+    nav_auctions:'Auctions',nav_agreements:'Agreements',nav_about:'About',nav_account:'My Account',nav_admin:'Dashboard',
+    heroTag:'🏛 Sultanate of Oman • Premium Real Estate',heroH1:'Discover',heroH2:"Oman's Finest Properties",
+    heroP:"Oman's premier platform for real estate auctions and property agreements.",
+    heroCta1:'Browse Auctions',heroCta2:'Request Property',
+    stat1:'Active Auctions',stat2:'Listed Properties',stat3:'Trusted Clients',
+    sec_auc_tag:'⚡ Real Estate Auctions',sec_auc_h:'Current & Upcoming Auctions',sec_auc_p:'Participate in exclusive property auctions across the Sultanate of Oman',
+    sec_agr_tag:'📋 Property Agreements',sec_agr_h:'Request a Property Service',sec_agr_p:'Whether selling, buying or renting, we are here to serve you',
+    tab_sell:'Sell Property',tab_rent:'Rent Property',tab_buy:'Buy Request',
+    form_title:'Request Details',form_sub:'Our team will contact you within 24 hours',
+    f_name:'Full Name',f_phone:'Phone Number',f_email:'Email Address',f_gov:'Governorate',f_ptype:'Property Type',f_price:'Expected Price (OMR)',f_notes:'Additional Details',
+    gov0:'Select Governorate',gov1:'Muscat',gov2:'Salalah / Dhofar',gov3:'Sohar / Batinah',gov4:'Nizwa / Dakhiliyah',gov5:'Musandam',gov6:'Al Wusta',
+    pt1:'Villa',pt2:'Apartment',pt3:'Residential Land',pt4:'Commercial Land',pt5:'Commercial Building',pt6:'Farm',
+    btn_submit:'Submit Request',btn_register:'Register & Participate',
+    about_tag:'🕌 About Us',about_h:'Mulak Oman Real Estate',about_p:"Oman's leading property platform for auctions and real estate agreements.",
+    footer_links:'Quick Links',footer_govs:'Governorates',footer_contact:'Contact Us',footer_p:"Oman's premier real estate platform.",
+    back:'Back to Auctions',back_home:'Back to Home',
+    cd_d:'Days',cd_h:'Hours',cd_m:'Mins',cd_s:'Secs',
+    cd_starts:'Auction starts in',cd_ends:'Time remaining',cd_done:'Auction ended',
+    lbl_live:'Live',lbl_upcoming:'Upcoming',lbl_ended:'Ended',
+    lbl_start:'Starting Price',lbl_bid:'Bid Now',lbl_view:'View',
+    prop_details:'Property Details',bid_sec:'Bidding',curr_bid:'Current Price',join_bid:'Join Auction',
+    reg_title:'Register for Auction',reg_ok:'Registered!',reg_ok_p:'Our team will contact you',view_acc:'My Account',
+    acc_total:'Participations',acc_live:'Active',acc_ended:'Ended',acc_hist:'Bid History',
+    ph_name:'Full Name',ph_email:'Email Address',
+    no_bids:'You have not participated in any auction yet',st_win:'Winning',st_reg:'Registered',st_end:'Ended',
+    k_type:'Type',k_area:'Area',k_rooms:'Rooms',k_floors:'Floors',k_age:'Age',k_loc:'Location'
+  }
+};
+
+let lang = 'ar';
+const tr = k => (T[lang] && T[lang][k]) ? T[lang][k] : (T.ar[k] || k);
+
+function setLang(l, btn){
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.lang = l;
+  document.documentElement.dir = l==='en'?'ltr':'rtl';
+  applyI18n();
+  renderAuctions();
+  if(document.getElementById('accPage').classList.contains('open')) loadAccData();
+  updateAuthUI();
+}
+
+function applyI18n(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const v = tr(el.dataset.k);
+    if(v !== el.dataset.k) el.textContent = v;
+  });
+  document.querySelectorAll('[data-k-ph]').forEach(el=>{
+    const v = T[lang] && T[lang][el.dataset.kPh];
+    if(v) el.placeholder = v;
+  });
+}
+
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const NOW = Date.now();
+const H = 3600000, D = 86400000;
+
+const AUC_DEFAULT = [
+  {
+    id:1, status:'live',
+    startTime: NOW - 2*H, endTime: NOW + 2*H + 870000,
+    ar:{ title:'فيلا فاخرة في الموج مسقط', loc:'الموج، مسقط', type:'فيلا', area:'850 م²', rooms:'5 غرف', floors:'3 طوابق', age:'جديد', desc:'فيلا راقية تطل على المحيط الهندي' },
+    fa:{ title:'ویلای لوکس در موج مسقط', loc:'موج، مسقط', type:'ویلا', area:'۸۵۰ م²', rooms:'۵ اتاق', floors:'۳ طبقه', age:'نو', desc:'ویلای مجلل با چشم‌انداز اقیانوس هند' },
+    en:{ title:'Luxury Villa in The Wave Muscat', loc:'The Wave, Muscat', type:'Villa', area:'850 m²', rooms:'5 Beds', floors:'3 Floors', age:'New', desc:'Prestigious villa overlooking the Indian Ocean' },
+    startPrice:320000, currency:'ر.ع',
+    bids:[{n:'م. العامري',a:335000,phone:'',t:0},{n:'خ. البلوشي',a:342000,phone:'',t:0},{n:'س. الحوسني',a:350000,phone:'',t:0}],
+    realImgs:[], emojis:['🏡','🛋','🏊','🌴'], colors:['#1A3A2A','#1A2E42','#2A1A3A','#2A2A1A']
+  },
+  {
+    id:2, status:'upcoming',
+    startTime: NOW + 3*D + 4*H, endTime: NOW + 6*D + 4*H,
+    ar:{ title:'أرض تجارية في صحار', loc:'صحار، شمال الباطنة', type:'أرض تجارية', area:'1,200 م²', rooms:'—', floors:'—', age:'—', desc:'أرض استراتيجية قريبة من ميناء صحار الصناعي' },
+    fa:{ title:'زمین تجاری در صحار', loc:'صحار، شمال باطنه', type:'زمین تجاری', area:'۱٬۲۰۰ م²', rooms:'—', floors:'—', age:'—', desc:'زمین استراتژیک نزدیک بندر صحار' },
+    en:{ title:'Commercial Land in Sohar', loc:'Sohar, North Batinah', type:'Commercial Land', area:'1,200 m²', rooms:'—', floors:'—', age:'—', desc:'Strategic commercial land near Sohar Industrial Port' },
+    startPrice:180000, currency:'ر.ع',
+    bids:[],
+    realImgs:[], emojis:['🏞','🌅'], colors:['#1A2E1A','#2A3A1A']
+  },
+  {
+    id:3, status:'live',
+    startTime: NOW - 5*H, endTime: NOW + 5*H + 2412000,
+    ar:{ title:'شقق استثمارية في نزوى', loc:'نزوى، الداخلية', type:'شقة', area:'220 م²', rooms:'3 غرف', floors:'طابق 4', age:'5 سنوات', desc:'شقق استثمارية في قلب نزوى التاريخية' },
+    fa:{ title:'آپارتمان سرمایه‌گذاری در نزوی', loc:'نزوی، داخلیه', type:'آپارتمان', area:'۲۲۰ م²', rooms:'۳ اتاق', floors:'طبقه ۴', age:'۵ سال', desc:'آپارتمان‌های سرمایه‌گذاری در نزوی تاریخی' },
+    en:{ title:'Investment Apartments in Nizwa', loc:'Nizwa, Ad Dakhiliyah', type:'Apartment', area:'220 m²', rooms:'3 Beds', floors:'4th Floor', age:'5 Yrs', desc:'Investment apartments in historic Nizwa' },
+    startPrice:65000, currency:'ر.ع',
+    bids:[{n:'ع. الريامي',a:68000,phone:'',t:0},{n:'م. الحارثي',a:71000,phone:'',t:0}],
+    realImgs:[], emojis:['🏢','🛏','🪟'], colors:['#1A2E42','#243852','#1A1A2E']
+  }
+];
+
+function loadAUC(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('admin_auctions')||'[]');
+    const extra = saved.map(a=>({
+      id:1000+a.id, status:a.status||'upcoming',
+      startTime:a.date?new Date(a.date).getTime():NOW+D,
+      endTime:a.date?new Date(a.date).getTime()+3*D:NOW+4*D,
+      ar:{title:a.titleAr||'',loc:a.gov||'',type:a.ptype||'',area:(a.area||0)+' م²',rooms:a.rooms?a.rooms+' غرف':'—',floors:'—',age:'—',desc:a.desc||''},
+      fa:{title:a.titleAr||'',loc:a.gov||'',type:a.ptype||'',area:(a.area||0)+' م²',rooms:a.rooms?a.rooms+' اتاق':'—',floors:'—',age:'—',desc:a.desc||''},
+      en:{title:a.titleEn||a.titleAr||'',loc:a.gov||'',type:a.ptype||'',area:(a.area||0)+' m²',rooms:a.rooms?a.rooms+' Beds':'—',floors:'—',age:'—',desc:a.desc||''},
+      startPrice:a.price||0, currency:'ر.ع', bids:[],
+      realImgs:a.images||[], emojis:['🏠'], colors:['#1A2E42']
+    }));
+    return [...AUC_DEFAULT, ...extra];
+  }catch(e){return [...AUC_DEFAULT];}
+}
+let AUC = loadAUC();
+
+// ── Build slides ──
+function buildSlides(a, size){
+  const cls = size==='card'?'gallery-slide':'big-slide';
+  if(a.realImgs && a.realImgs.length){
+    return a.realImgs.map((src,i)=>{
+      const click = size==='big'?`onclick="event.stopPropagation();openLightbox(currentAucImgs,${i})" style="cursor:zoom-in;"`:'';
+      return `<div class="${cls}" style="background:#0A1520;" ${click}><img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>`;
+    });
+  }
+  return (a.emojis||['🏠']).map((em,i)=>
+    `<div class="${cls}" style="background:${(a.colors||['#1A2E42'])[i%(a.colors||['#1A2E42']).length]};"><div class="slide-ph">${em}</div></div>`
+  );
+}
+
+// ── Card gallery ──
+const cgState = {};
+function renderAuctions(){
+  AUC = loadAUC();
+  const grid = document.getElementById('auctions-grid');
+  grid.innerHTML = AUC.map(a=>{
+    const d = a[lang]||a.ar;
+    const bCls = a.status==='live'?'badge-live':a.status==='upcoming'?'badge-upcoming':'badge-ended';
+    cgState[a.id]=0;
+    const slideArr = buildSlides(a,'card');
+    const n = slideArr.length;
+    const cdHtml = buildCardCd(a);
+    return `
+    <div class="auction-card fade-in">
+      <div class="card-gallery" id="cg-${a.id}">
+        <div class="gallery-slides" id="cgs-${a.id}">${slideArr.join('')}</div>
+        ${n>1?`<div class="gallery-nav">
+          <button class="gallery-btn" onclick="event.stopPropagation();cgDir(${a.id},-1)">&#8249;</button>
+          <button class="gallery-btn" onclick="event.stopPropagation();cgDir(${a.id},1)">&#8250;</button>
+        </div>`:''}
+        ${n>1?`<div class="gallery-dots" id="cgd-${a.id}">${slideArr.map((_,i)=>`<div class="gdot ${i===0?'active':''}" onclick="event.stopPropagation();cgTo(${a.id},${i})"></div>`).join('')}</div>`:'' }
+        ${n>1?`<div class="gallery-count"><span id="cgc-${a.id}">1</span>/${n}</div>`:''}
+        <span class="card-badge ${bCls}">${tr('lbl_'+a.status)}</span>
+      </div>
+      ${cdHtml}
+      <div class="card-body">
+        <div class="card-location">📍 ${d.loc}</div>
+        <div class="card-title">${d.title}</div>
+        <div class="card-details">
+          <span class="det">🏠 ${d.type}</span>
+          <span class="det">📐 ${d.area}</span>
+          ${d.rooms!=='—'?`<span class="det">🛏 ${d.rooms}</span>`:''}
+        </div>
+        <div class="card-footer">
+          <div>
+            <div class="price-label">${tr('lbl_start')}</div>
+            <div class="price-value">${a.startPrice.toLocaleString('ar-OM')} ${a.currency}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="view-btn" onclick="openAucDetail(${a.id})">${tr('lbl_view')}</button>
+            <button class="bid-btn" onclick="tryBid(${a.id})">${tr('lbl_bid')}</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  setTimeout(()=>{
+    document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+    AUC.forEach(a=>addCardSwipe(a.id));
+  },80);
+  startCds();
+}
+
+function buildCardCd(a){
+  if(a.status==='ended') return `<div class="card-cd-bar"><div class="cd-label-bar done">${tr('cd_done')}</div></div>`;
+  const isStart = a.status==='upcoming';
+  const diff = (isStart?a.startTime:a.endTime) - Date.now();
+  if(diff<=0) return `<div class="card-cd-bar"><div class="cd-label-bar done">${tr('cd_done')}</div></div>`;
+  const {d,h,m,s} = dcp(diff);
+  return `<div class="card-cd-bar">
+    <div class="cd-label-bar ${isStart?'start':'end'}">${isStart?tr('cd_starts'):tr('cd_ends')}</div>
+    <div class="cd-blocks">
+      <div class="cd-b"><span class="cd-n" id="ccd-d-${a.id}">${pad(d)}</span><span class="cd-l">${tr('cd_d')}</span></div>
+      <div class="cd-b"><span class="cd-n" id="ccd-h-${a.id}">${pad(h)}</span><span class="cd-l">${tr('cd_h')}</span></div>
+      <div class="cd-b"><span class="cd-n" id="ccd-m-${a.id}">${pad(m)}</span><span class="cd-l">${tr('cd_m')}</span></div>
+      <div class="cd-b"><span class="cd-n" id="ccd-s-${a.id}">${pad(s)}</span><span class="cd-l">${tr('cd_s')}</span></div>
+    </div>
+  </div>`;
+}
+
+function dcp(ms){ const t=Math.max(0,Math.floor(ms/1000)); return {d:Math.floor(t/86400),h:Math.floor((t%86400)/3600),m:Math.floor((t%3600)/60),s:t%60}; }
+function pad(n){ return String(n).padStart(2,'0'); }
+function setEl(id,v){ const e=document.getElementById(id); if(e) e.textContent=v; }
+
+let cdInt=null, currentDetailId=null;
+function startCds(){
+  if(cdInt) clearInterval(cdInt);
+  cdInt = setInterval(()=>{
+    AUC.forEach(a=>{
+      if(a.status==='ended') return;
+      const diff = (a.status==='live'?a.endTime:a.startTime) - Date.now();
+      const {d,h,m,s} = dcp(diff);
+      setEl(`ccd-d-${a.id}`,pad(d)); setEl(`ccd-h-${a.id}`,pad(h));
+      setEl(`ccd-m-${a.id}`,pad(m)); setEl(`ccd-s-${a.id}`,pad(s));
+      if(currentDetailId===a.id){ setEl('bcd-d',pad(d));setEl('bcd-h',pad(h));setEl('bcd-m',pad(m));setEl('bcd-s',pad(s)); }
+    });
+  },1000);
+}
+
+function cgTo(id,i){
+  cgState[id]=i;
+  const el=document.getElementById('cgs-'+id);
+  if(el) el.style.transform=`translateX(${lang==='en'?'-':''}${i*100}%)`;
+  document.querySelectorAll(`#cgd-${id} .gdot`).forEach((d,j)=>d.classList.toggle('active',j===i));
+  const c=document.getElementById('cgc-'+id); if(c) c.textContent=i+1;
+}
+function cgDir(id,dir){
+  const a=AUC.find(x=>x.id===id); if(!a) return;
+  const len=(a.realImgs&&a.realImgs.length)?a.realImgs.length:(a.emojis||[]).length;
+  cgTo(id,(cgState[id]+dir+len)%len);
+}
+
+// ── Detail Page ──
+let bigIdx=0, bigLen=1, currentAucImgs=[];
+function openAucDetail(id){
+  const a=AUC.find(x=>x.id===id); if(!a) return;
+  currentDetailId=id;
+  const d=a[lang]||a.ar;
+  currentAucImgs = a.realImgs||[];
+
+  const slideArr=buildSlides(a,'big');
+  bigIdx=0; bigLen=slideArr.length||1;
+  document.getElementById('bigSlides').innerHTML=slideArr.join('');
+  document.getElementById('bigDots').innerHTML=bigLen>1?slideArr.map((_,i)=>`<div class="b-dot ${i===0?'active':''}" onclick="goBig(${i})"></div>`).join(''):'';
+  document.getElementById('bigCount').textContent=`1/${bigLen}`;
+
+  const thumbArr = (a.realImgs&&a.realImgs.length)?a.realImgs:(a.emojis||['🏠']);
+  const isReal = a.realImgs&&a.realImgs.length;
+  document.getElementById('thumbRow').innerHTML=thumbArr.map((src,i)=>
+    `<div class="thumb ${i===0?'active':''}" id="th-${i}" onclick="goBig(${i})">
+      ${isReal?`<img src="${src}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">`:`<span>${src}</span>`}
+    </div>`
+  ).join('');
+
+  const isStart=a.status==='upcoming';
+  document.getElementById('bigCdTitle').textContent=a.status==='ended'?tr('cd_done'):isStart?tr('cd_starts'):tr('cd_ends');
+  if(a.status!=='ended'){
+    const {d,h,m,s}=dcp((isStart?a.startTime:a.endTime)-Date.now());
+    setEl('bcd-d',pad(d));setEl('bcd-h',pad(h));setEl('bcd-m',pad(m));setEl('bcd-s',pad(s));
+  }
+
+  const rows=[
+    {k:tr('k_type'),v:d.type},{k:tr('k_area'),v:d.area},
+    {k:tr('k_rooms'),v:d.rooms},{k:tr('k_floors'),v:d.floors},
+    {k:tr('k_age'),v:d.age},{k:tr('k_loc'),v:d.loc}
+  ].filter(r=>r.v&&r.v!=='—');
+  document.getElementById('propRows').innerHTML=rows.map(r=>`<div class="drow"><span class="dk">${r.k}</span><span class="dv">${r.v}</span></div>`).join('');
+
+  refreshBidSection(a);
+
+  document.getElementById('aucDetailPage').classList.add('open');
+  document.body.style.overflow='hidden';
+  applyI18n();
+}
+function closeAucDetail(){ document.getElementById('aucDetailPage').classList.remove('open'); document.body.style.overflow=''; currentDetailId=null; }
+function bigNav(dir){ goBig((bigIdx+dir+bigLen)%bigLen); }
+function goBig(i){
+  bigIdx=i;
+  document.getElementById('bigSlides').style.transform=`translateX(${lang==='en'?'-':''}${i*100}%)`;
+  document.querySelectorAll('#bigDots .b-dot').forEach((d,j)=>d.classList.toggle('active',j===i));
+  document.querySelectorAll('#thumbRow .thumb').forEach((t,j)=>t.classList.toggle('active',j===i));
+  setEl('bigCount',`${i+1}/${bigLen}`);
+}
+
+function refreshBidSection(a){
+  const u = getCurrentUser();
+  const topBid = a.bids.length?Math.max(...a.bids.map(b=>b.a)):a.startPrice;
+  const minNext = topBid + Math.max(100, Math.round(topBid*0.005));
+  document.getElementById('currBid').textContent=topBid.toLocaleString('ar-OM')+' '+a.currency;
+
+  const sorted=[...a.bids].sort((x,y)=>y.a-x.a);
+  document.getElementById('bidHist').innerHTML=sorted.length
+    ?sorted.map((b,i)=>`<div class="bitem"><span class="${i===0?'bwinner':''}">${i===0?'🏆 ':''} ${b.n}</span><span style="color:var(--gold)">${b.a.toLocaleString('ar-OM')} ${a.currency}</span></div>`).join('')
+    :`<div style="text-align:center;padding:20px;color:rgba(253,250,244,.3);">—</div>`;
+
+  let ctrl='';
+  if(a.status==='live'){
+    if(u){
+      ctrl=`<div class="bid-logged-user">
+        <span>🧑</span><span>${lang==='ar'?'تزايد بإسم:':'Bidding as:'} <strong>${u.name}</strong></span>
+        <span style="margin-right:auto;cursor:pointer;font-size:11px;color:rgba(253,250,244,.3);" onclick="doLogout()">خروج</span>
+      </div>
+      <div class="bid-input-row">
+        <input type="number" class="bid-amount-input" id="bid-inp-${a.id}" placeholder="${minNext.toLocaleString()}" min="${minNext}" step="100">
+        <button class="do-bid-btn" onclick="submitBid(${a.id})">${lang==='ar'?'زايد الآن':lang==='fa'?'پیشنهاد':'Bid Now'}</button>
+      </div>
+      <div class="bid-min-hint">${lang==='ar'?'أقل مبلغ:':lang==='fa'?'حداقل:':'Min bid:'} <strong style="color:var(--gold)">${minNext.toLocaleString()} ${a.currency}</strong></div>`;
+    } else {
+      ctrl=`<button class="btn-primary" style="width:100%;margin-top:14px;" onclick="openLoginModal(${a.id})">${lang==='ar'?'🔐 سجّل دخولك للمزايدة':lang==='fa'?'برای مزایده وارد شوید':'🔐 Login to Bid'}</button>`;
+    }
+  } else if(a.status==='ended'){
+    ctrl=`<div style="text-align:center;padding:14px;color:rgba(253,250,244,.4);">${tr('cd_done')}</div>`;
+  } else {
+    ctrl=`<div style="text-align:center;padding:14px;color:var(--gold-light);">${lang==='ar'?'المزاد لم يبدأ بعد':'Auction not started yet'}</div>`;
+  }
+  document.getElementById('bid-controls-wrap').innerHTML=ctrl;
+}
+
+// ══════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════
+let pendingBidId=null;
+function getUsers(){ return JSON.parse(localStorage.getItem('mulak_users')||'[]'); }
+function saveUsers(u){ localStorage.setItem('mulak_users',JSON.stringify(u)); }
+function getCurrentUser(){ return JSON.parse(localStorage.getItem('mulak_cur')||'null'); }
+function setCurrentUser(u){ localStorage.setItem('mulak_cur',JSON.stringify(u)); }
+function clearCurrentUser(){ localStorage.removeItem('mulak_cur'); }
+
+function openLoginModal(aucId){
+  pendingBidId=aucId;
+  const a=aucId?AUC.find(x=>x.id===aucId):null;
+  const d=a?(a[lang]||a.ar):null;
+  document.getElementById('lm-sub').textContent=d?(lang==='ar'?'للمزايدة في: ':'To bid on: ')+d.title:(lang==='ar'?'للمزايدة يجب تسجيل الدخول':'Please login');
+  document.getElementById('login-err').style.display='none';
+  document.getElementById('reg-err').style.display='none';
+  document.getElementById('l-phone').value='';
+  document.getElementById('l-pass').value='';
+  switchLoginTab('login');
+  document.getElementById('loginModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLoginModal(){
+  document.getElementById('loginModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function switchLoginTab(tab){
+  document.getElementById('ltab-login').classList.toggle('active',tab==='login');
+  document.getElementById('ltab-reg').classList.toggle('active',tab==='register');
+  document.getElementById('lf-login').style.display=tab==='login'?'flex':'none';
+  document.getElementById('lf-reg').style.display=tab==='register'?'flex':'none';
+  document.getElementById('login-err').style.display='none';
+  document.getElementById('reg-err').style.display='none';
+}
+function doLogin(){
+  const phone=document.getElementById('l-phone').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  const u=getUsers().find(u=>u.phone===phone&&u.pass===pass);
+  const errEl=document.getElementById('login-err');
+  if(!u){ errEl.textContent=lang==='ar'?'رقم الهاتف أو كلمة المرور غير صحيحة':'Incorrect phone or password'; errEl.style.display='block'; return; }
+  setCurrentUser(u);
+  localStorage.setItem('my_profile',JSON.stringify({name:u.name,phone:u.phone,email:u.email||''}));
+  closeLoginModal();
+  showToast((lang==='ar'?'مرحباً ':' Welcome ')+u.name+' 👋');
+  updateAuthUI();
+  if(pendingBidId!==null){ const id=pendingBidId; pendingBidId=null; openAucDetail(id); }
+}
+function doRegisterUser(){
+  const name=document.getElementById('lr-name').value.trim();
+  const phone=document.getElementById('lr-phone').value.trim();
+  const email=document.getElementById('lr-email').value.trim();
+  const pass=document.getElementById('lr-pass').value;
+  const pass2=document.getElementById('lr-pass2').value;
+  const errEl=document.getElementById('reg-err');
+  if(!name||!phone||!pass){ errEl.textContent=lang==='ar'?'يرجى ملء الاسم والهاتف وكلمة المرور':'Fill name, phone & password'; errEl.style.display='block'; return; }
+  if(pass.length<6){ errEl.textContent=lang==='ar'?'كلمة المرور 6 أحرف على الأقل':'Password min 6 chars'; errEl.style.display='block'; return; }
+  if(pass!==pass2){ errEl.textContent=lang==='ar'?'كلمتا المرور غير متطابقتين':'Passwords do not match'; errEl.style.display='block'; return; }
+  const users=getUsers();
+  if(users.find(u=>u.phone===phone)){ errEl.textContent=lang==='ar'?'رقم الهاتف مسجل مسبقاً':'Phone already registered'; errEl.style.display='block'; return; }
+  const newUser={name,phone,email,pass,at:new Date().toISOString()};
+  users.push(newUser); saveUsers(users);
+  if(pendingBidId!==null){
+    const regs=JSON.parse(localStorage.getItem('auction_registrations')||'[]');
+    if(!regs.find(r=>r.auctionId===pendingBidId&&r.phone===phone)){
+      regs.push({name,phone,email,auctionId:pendingBidId,date:new Date().toISOString()});
+      localStorage.setItem('auction_registrations',JSON.stringify(regs));
+    }
+  }
+  setCurrentUser(newUser);
+  localStorage.setItem('my_profile',JSON.stringify({name,phone,email}));
+  closeLoginModal();
+  showToast(lang==='ar'?'✅ تم إنشاء حسابك بنجاح!':'✅ Account created!');
+  updateAuthUI();
+  if(pendingBidId!==null){ const id=pendingBidId; pendingBidId=null; openAucDetail(id); }
+}
+function doLogout(){
+  clearCurrentUser();
+  updateAuthUI();
+  closeAccPage();
+  if(currentDetailId){ const a=AUC.find(x=>x.id===currentDetailId); if(a) refreshBidSection(a); }
+  showToast(lang==='ar'?'تم تسجيل الخروج':'Logged out');
+}
+function updateAuthUI(){
+  const u=getCurrentUser();
+  const label = u ? '👤 '+u.name.split(' ')[0] : tr('nav_account');
+  document.querySelectorAll('.my-account-btn').forEach(el=>el.textContent=label);
+  document.querySelectorAll('.m-account').forEach(el=>el.textContent='👤 '+(u?u.name:tr('nav_account')));
+}
+function tryBid(id){
+  const u=getCurrentUser();
+  if(!u){ openLoginModal(id); return; }
+  openAucDetail(id);
+}
+function submitBid(aucId){
+  const u=getCurrentUser(); if(!u){ openLoginModal(aucId); return; }
+  const a=AUC.find(x=>x.id===aucId); if(!a) return;
+  const inp=document.getElementById('bid-inp-'+aucId);
+  const amount=parseInt(inp.value);
+  const topBid=a.bids.length?Math.max(...a.bids.map(b=>b.a)):a.startPrice;
+  const minNext=topBid+Math.max(100,Math.round(topBid*0.005));
+  if(!amount||amount<minNext){
+    inp.style.borderColor='var(--red)';
+    showToast((lang==='ar'?'الحد الأدنى: ':'Min: ')+minNext.toLocaleString()+' '+a.currency);
+    setTimeout(()=>inp.style.borderColor='',2000); return;
+  }
+  a.bids.push({n:u.name,a:amount,phone:u.phone,t:Date.now()});
+  inp.value='';
+  refreshBidSection(a);
+  showToast('🎉 '+(lang==='ar'?'تم تسجيل مزايدتك!':lang==='fa'?'پیشنهاد ثبت شد!':'Bid placed!'));
+  // register if not already
+  const regs=JSON.parse(localStorage.getItem('auction_registrations')||'[]');
+  if(!regs.find(r=>r.auctionId===aucId&&r.phone===u.phone)){
+    regs.push({name:u.name,phone:u.phone,email:u.email,auctionId:aucId,date:new Date().toISOString()});
+    localStorage.setItem('auction_registrations',JSON.stringify(regs));
+  }
+}
+
+// ══════════════════════════════════════════
+// AGREEMENTS
+// ══════════════════════════════════════════
+let agType='sell';
+function setAgreeType(t,btn){ agType=t; document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+function submitAgreement(){
+  const n=document.getElementById('ag-name').value.trim();
+  const ph=document.getElementById('ag-phone').value.trim();
+  if(!n||!ph){ showToast(lang==='ar'?'يرجى ملء الاسم والهاتف':'Please fill name and phone'); return; }
+  const ref='MO-'+Date.now().toString(36).toUpperCase().slice(-6);
+  const all=JSON.parse(localStorage.getItem('agreements')||'[]');
+  all.push({ref,name:n,phone:ph,email:document.getElementById('ag-email').value,type:agType,gov:document.getElementById('ag-gov').value,ptype:document.getElementById('ag-ptype').value,price:document.getElementById('ag-price').value,notes:document.getElementById('ag-notes').value,date:new Date().toISOString()});
+  localStorage.setItem('agreements',JSON.stringify(all));
+  document.getElementById('agree-form-container').style.display='none';
+  document.getElementById('agree-tabs-bar').style.display='none';
+  const titles={ar:{sell:'✅ تم استلام طلب البيع',rent:'✅ تم استلام طلب الإيجار',buy:'✅ تم استلام طلب الشراء'},en:{sell:'✅ Sell Request Received',rent:'✅ Rent Request Received',buy:'✅ Buy Request Received'},fa:{sell:'✅ درخواست فروش',rent:'✅ درخواست اجاره',buy:'✅ درخواست خرید'}};
+  document.getElementById('agr-ok-title').textContent=(titles[lang]||titles.ar)[agType];
+  document.getElementById('agr-ref-num').textContent=ref;
+  const s=document.getElementById('agrSuccess'); s.style.display='block';
+  s.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetAgreement(){
+  document.getElementById('agrSuccess').style.display='none';
+  document.getElementById('agree-form-container').style.display='block';
+  document.getElementById('agree-tabs-bar').style.display='flex';
+  document.querySelectorAll('#agree-form-container input,#agree-form-container textarea').forEach(i=>i.value='');
+}
+
+// ══════════════════════════════════════════
+// ACCOUNT
+// ══════════════════════════════════════════
+function openAccPage(){
+  const u=getCurrentUser();
+  if(!u){ openLoginModal(null); return; }
+  document.getElementById('accPage').classList.add('open');
+  document.body.style.overflow='hidden';
+  loadAccData();
+}
+function closeAccPage(){ document.getElementById('accPage').classList.remove('open'); document.body.style.overflow=''; }
+function loadAccData(){
+  applyI18n();
+  const u=getCurrentUser();
+  if(!u){ closeAccPage(); return; }
+  setEl('av-name',u.name); setEl('av-phone',u.phone); setEl('av-email',u.email||'—'); setEl('av-letter',u.name.charAt(0));
+  const regs=JSON.parse(localStorage.getItem('auction_registrations')||'[]').filter(r=>r.phone===u.phone);
+  setEl('av-total',regs.length);
+  setEl('av-live',regs.filter(r=>AUC.find(a=>a.id===r.auctionId)?.status==='live').length);
+  setEl('av-ended',regs.filter(r=>AUC.find(a=>a.id===r.auctionId)?.status==='ended').length);
+  if(!regs.length){ document.getElementById('av-bids').innerHTML=`<div style="text-align:center;padding:40px;color:rgba(253,250,244,.3)"><div style="font-size:42px;margin-bottom:12px">🔍</div><p>${tr('no_bids')}</p></div>`; return; }
+  document.getElementById('av-bids').innerHTML=regs.map(r=>{
+    const a=AUC.find(x=>x.id===r.auctionId); if(!a) return '';
+    const d=a[lang]||a.ar;
+    const topBid=a.bids.length?Math.max(...a.bids.map(b=>b.a)):a.startPrice;
+    const userBids=a.bids.filter(b=>b.phone===u.phone);
+    const userTop=userBids.length?Math.max(...userBids.map(b=>b.a)):0;
+    const isWinning=userTop>0&&userTop===topBid&&a.status==='live';
+    const sCls=isWinning?'st-win':a.status==='ended'?'st-end':'st-reg';
+    const sKey=isWinning?'st_win':a.status==='ended'?'st_end':'st_reg';
+    const tgt=a.status==='live'?a.endTime:a.status==='upcoming'?a.startTime:0;
+    const diff=tgt-Date.now();
+    const {d:dd,h,m}=dcp(diff);
+    const tstr=diff>0?`${pad(dd)}d ${pad(h)}h ${pad(m)}m`:tr('cd_done');
+    return `<div class="bid-card" onclick="closeAccPage();openAucDetail(${a.id})">
+      <div class="bc-head"><div class="bc-title">${d.title}</div><span class="bc-badge ${sCls}">${tr(sKey)}</span></div>
+      <div class="bc-meta"><span>📍 ${d.loc}</span><span>🏠 ${d.type}</span><span>⏱ ${tstr}</span></div>
+      <div class="bc-bid">${(userTop||topBid).toLocaleString('ar-OM')} ${a.currency}</div>
+      <div class="bc-date">${lang==='ar'?'التسجيل':'Reg'}: ${new Date(r.date).toLocaleDateString()}</div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// REGISTER (legacy modal - kept for backward compat)
+// ══════════════════════════════════════════
+let curRegId=null;
+function openReg(id){ openLoginModal(id); } // redirect to new system
+function closeReg(){ document.getElementById('regModal').classList.remove('open'); }
+function doRegister(){
+  const name=document.getElementById('r-name').value.trim();
+  const phone=document.getElementById('r-phone').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  if(!name||!phone){ showToast(tr('ph_name')+' !'); return; }
+  localStorage.setItem('my_profile',JSON.stringify({name,phone,email}));
+  const regs=JSON.parse(localStorage.getItem('auction_registrations')||'[]');
+  if(curRegId&&!regs.find(r=>r.auctionId===curRegId&&r.phone===phone)){
+    regs.push({name,phone,email,auctionId:curRegId,date:new Date().toISOString()});
+    localStorage.setItem('auction_registrations',JSON.stringify(regs));
+  }
+  document.getElementById('reg-form-wrap').style.display='none';
+  document.getElementById('reg-success').style.display='block';
+  applyI18n();
+}
+function openRegFromDetail(){ openLoginModal(currentDetailId); }
+
+// ══════════════════════════════════════════
+// LIGHTBOX
+// ══════════════════════════════════════════
+let lbImgs=[], lbIdx=0;
+function openLightbox(imgs,startIdx){ lbImgs=imgs; lbIdx=startIdx||0; showLbImg(); const lb=document.getElementById('photoLightbox'); lb.style.display='flex'; document.body.style.overflow='hidden'; }
+function showLbImg(){ document.getElementById('lbImg').src=lbImgs[lbIdx]; document.getElementById('lbCount').textContent=(lbIdx+1)+' / '+lbImgs.length; document.getElementById('lbNav').style.display=lbImgs.length>1?'flex':'none'; }
+function lbNav(dir){ lbIdx=(lbIdx+dir+lbImgs.length)%lbImgs.length; showLbImg(); }
+function closeLightbox(){ document.getElementById('photoLightbox').style.display='none'; document.body.style.overflow=''; }
+
+// ══════════════════════════════════════════
+// MOBILE NAV
+// ══════════════════════════════════════════
+function setBottomActive(el){ document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+function toggleMobileNav(){ const nav=document.getElementById('mobileNav'); const hbg=document.getElementById('hamburger'); const open=nav.classList.toggle('open'); hbg.classList.toggle('open',open); document.body.style.overflow=open?'hidden':''; }
+function closeMobileNav(){ document.getElementById('mobileNav').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); document.body.style.overflow=''; }
+
+// ══════════════════════════════════════════
+// SWIPE
+// ══════════════════════════════════════════
+function addCardSwipe(id){
+  const el=document.getElementById('cgs-'+id); if(!el) return;
+  let sx=0,sy=0;
+  el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  el.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx, dy=Math.abs(e.changedTouches[0].clientY-sy);
+    if(Math.abs(dx)>40&&dy<60) cgDir(id,lang==='en'?(dx>0?1:-1):(dx>0?-1:1));
+  },{passive:true});
+}
+(function(){
+  let sx=0,sy=0;
+  const bs=document.getElementById('bigSlides');
+  if(bs){ bs.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true}); bs.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-sx,dy=Math.abs(e.changedTouches[0].clientY-sy); if(Math.abs(dx)>40&&dy<60) bigNav(lang==='en'?(dx>0?1:-1):(dx>0?-1:1)); },{passive:true}); }
+})();
+
+// ══════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
+function scrollTo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+const obs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }),{threshold:.1});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeAucDetail(); closeLoginModal(); closeLightbox(); } });
+document.addEventListener('keydown',e=>{ if(document.getElementById('photoLightbox').style.display==='flex'){ if(e.key==='ArrowLeft'||e.key==='ArrowRight') lbNav(e.key==='ArrowRight'?1:-1); }});
+
+// ══ INIT ══
+renderAuctions();
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+applyI18n();
+updateAuthUI();
+document.getElementById('regModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeReg(); });
+document.getElementById('loginModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeLoginModal(); });
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); }));
+</script>
+</body>
+</html>
